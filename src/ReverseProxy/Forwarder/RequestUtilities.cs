@@ -165,7 +165,11 @@ public static class RequestUtilities
                 if (requiresEscaping)
                 {
                     // the current segment requires escape
+#if NET11_0_OR_GREATER
+                    builder.Append(Uri.EscapeDataString(value.AsSpan(start, count)));
+#else
                     builder.Append(Uri.EscapeDataString(value.Substring(start, count)));
+#endif
 
                     requiresEscaping = false;
                     start = i;
@@ -196,7 +200,11 @@ public static class RequestUtilities
 
         if (requiresEscaping)
         {
+#if NET11_0_OR_GREATER
+            builder.Append(Uri.EscapeDataString(value.AsSpan(start, count)));
+#else
             builder.Append(Uri.EscapeDataString(value.Substring(start, count)));
+#endif
         }
         else
         {

@@ -3,7 +3,7 @@
   <PropertyGroup>
     <TargetFrameworks>$(TestTFMs)</TargetFrameworks>
     <OutputType>Exe</OutputType>
-    <NoWarn>$(NoWarn);CS8002</NoWarn>
+    <NoWarn>$(NoWarn);CS8002;ASPDEPR004;ASPDEPR008</NoWarn>
     <RootNamespace>Yarp.Kubernetes</RootNamespace>
   </PropertyGroup>
 

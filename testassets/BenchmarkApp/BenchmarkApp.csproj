@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <TargetFrameworks>$(TestTFMs)</TargetFrameworks>
-    <NoWarn>$(NoWarn);SYSLIB0057</NoWarn>
+    <NoWarn>$(NoWarn);SYSLIB0057;ASPDEPR004;ASPDEPR008</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>

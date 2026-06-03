@@ -43,7 +43,11 @@ public class CertificateHelper : ICertificateHelper
             {
                 // Cert needs converting. Read https://github.com/dotnet/runtime/issues/23749#issuecomment-388231655
                 using var convertedCertificate = X509Certificate2.CreateFromPem(certString, privateString);
+#if NET11_0_OR_GREATER
+                return X509CertificateLoader.LoadPkcs12(convertedCertificate.Export(X509ContentType.Pkcs12), password: null);
+#else
                 return new X509Certificate2(convertedCertificate.Export(X509ContentType.Pkcs12));
+#endif
             }
 
             return X509Certificate2.CreateFromPem(certString, privateString);
